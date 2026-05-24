@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gestão Financeira PRO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(-45deg,#0f172a,#2563eb,#7c3aed,#06b6d4);
+
+    background-size:400% 400%;
+
+    animation:gradientBG 12s ease infinite;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    overflow:auto;
+
+}
+
+@keyframes gradientBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.container{
+
+    width:100%;
+    max-width:1100px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    color:white;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+
+}
+
+.apoio{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.12);
+
+}
+
+.apoio h2{
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+.apoio p{
+
+    font-size:18px;
+
+    margin-bottom:20px;
+
+    opacity:0.9;
+
+}
+
+.btn-checkout{
+
+    display:inline-block;
+
+    padding:18px 35px;
+
+    border-radius:20px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    background:linear-gradient(45deg,#00c853,#00e676);
+
+    box-shadow:0 0 20px rgba(0,255,128,0.5);
+
+    transition:0.3s;
+
+}
+
+.btn-checkout:hover{
+
+    transform:scale(1.05);
+
+}
+
+.topo{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:30px;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.topo h1{
+
+    font-size:38px;
+
+}
+
+.relogio{
+
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:rgba(255,255,255,0.12);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    transition:0.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,0.18);
+
+}
+
+.card h2{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+.card p{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.area{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:25px;
+
+}
+
+@media(max-width:900px){
+
+    .area{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+.box{
+
+    background:rgba(255,255,255,0.12);
+
+    border-radius:25px;
+
+    padding:25px;
+
+}
+
+.box h3{
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    margin-bottom:15px;
+
+    font-size:18px;
+
+    background:rgba(255,255,255,0.2);
+
+    color:white;
+
+}
+
+input::placeholder{
+
+    color:#eee;
+
+}
+
+.botoes{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:linear-gradient(45deg,#06b6d4,#3b82f6);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+}
+
+.resultado{
+
+    margin-top:20px;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+}
+
+.lista{
+
+    max-height:250px;
+
+    overflow:auto;
+
+}
+
+.item{
+
+    background:rgba(255,255,255,0.1);
+
+    padding:15px;
+
+    border-radius:15px;
+
+    margin-bottom:10px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+.entrada{
+
+    color:#4ade80;
+
+    font-weight:bold;
+
+}
+
+.saida{
+
+    color:#f87171;
+
+    font-weight:bold;
+
+}
+
+.teclado{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:15px;
+
+}
+
+.teclado button{
+
+    padding:12px;
+
+    font-size:20px;
+
+}
+
+footer{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    opacity:0.8;
+
+    font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="apoio">
+
+        <h2>🚀 Apoie Este Projeto</h2>
+
+        <p>
+            Se este aplicativo está te ajudando,
+            considere apoiar o desenvolvimento
+            para novas atualizações e melhorias.
+        </p>
+
+        <a class="btn-checkout"
+           href="https://mpago.la/1Rjbvzb"
+           target="_blank">
+
+            💚 Apoiar via Mercado Pago
+
+        </a>
+
+    </div>
+
+    <div class="topo">
+
+        <h1>💰 Gestão Financeira PRO</h1>
+
+        <div class="relogio" id="relogio"></div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>Saldo Atual</h2>
+
+            <p id="saldo">R$ 0,00</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Entradas</h2>
+
+            <p id="entradas">R$ 0,00</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Saídas</h2>
+
+            <p id="saidas">R$ 0,00</p>
+
+        </div>
+
+    </div>
+
+    <div class="area">
+
+        <div class="box">
+
+            <h3>➕ Adicionar Movimentação</h3>
+
+            <input type="text"
+                   id="descricao"
+                   placeholder="Descrição">
+
+            <input type="text"
+                   id="valor"
+                   placeholder="Digite o valor">
+
+            <div class="botoes">
+
+                <button onclick="adicionarEntrada()">
+                    ➕ Entrada
+                </button>
+
+                <button onclick="adicionarSaida()">
+                    ➖ Saída
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="box">
+
+            <h3>🧮 Calculadora</h3>
+
+            <input type="text"
+                   id="calc"
+                   placeholder="Ex: 250+300-50">
+
+            <div class="teclado">
+
+                <button onclick="addCalc('7')">7</button>
+                <button onclick="addCalc('8')">8</button>
+                <button onclick="addCalc('9')">9</button>
+                <button onclick="addCalc('/')">÷</button>
+
+                <button onclick="addCalc('4')">4</button>
+                <button onclick="addCalc('5')">5</button>
+                <button onclick="addCalc('6')">6</button>
+                <button onclick="addCalc('*')">×</button>
+
+                <button onclick="addCalc('1')">1</button>
+                <button onclick="addCalc('2')">2</button>
+                <button onclick="addCalc('3')">3</button>
+                <button onclick="addCalc('-')">−</button>
+
+                <button onclick="addCalc('0')">0</button>
+                <button onclick="addCalc('.')">.</button>
+                <button onclick="limparCalc()">C</button>
+                <button onclick="addCalc('+')">+</button>
+
+            </div>
+
+            <button style="margin-top:15px;"
+                    onclick="calcular()">
+
+                Calcular
+
+            </button>
+
+            <div class="resultado"
+                 id="resultadoCalc">
+
+                R$ 0,00
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="box"
+         style="margin-top:25px;">
+
+        <h3>📋 Histórico Financeiro</h3>
+
+        <div class="lista"
+             id="lista"></div>
+
+    </div>
+
+    <footer>
+
+        Desenvolvido por Wellington
+
+    </footer>
+
+</div>
+
+<script>
+
+let saldo = 0;
+let entradas = 0;
+let saidas = 0;
+
+function formatar(valor){
+
+    return valor.toLocaleString('pt-BR',{
+
+        style:'currency',
+        currency:'BRL'
+
+    });
+
+}
+
+function atualizarTela(){
+
+    document.getElementById('saldo').innerText =
+        formatar(saldo);
+
+    document.getElementById('entradas').innerText =
+        formatar(entradas);
+
+    document.getElementById('saidas').innerText =
+        formatar(saidas);
+
+}
+
+function criarItem(descricao,valor,tipo){
+
+    const lista =
+        document.getElementById('lista');
+
+    const item =
+        document.createElement('div');
+
+    item.className = 'item';
+
+    if(tipo === 'entrada'){
+
+        item.innerHTML = `
+            <span>${descricao}</span>
+            <span class="entrada">
+                ${formatar(valor)}
+            </span>
+        `;
+
+    }else{
+
+        item.innerHTML = `
+            <span>${descricao}</span>
+            <span class="saida">
+                ${formatar(valor)}
+            </span>
+        `;
+
+    }
+
+    lista.prepend(item);
+
+}
+
+function adicionarEntrada(){
+
+    const descricao =
+        document.getElementById('descricao').value;
+
+    const valor =
+        parseFloat(
+            document.getElementById('valor').value
+        );
+
+    if(descricao === '' || isNaN(valor)){
+
+        alert('Preencha os campos.');
+
+        return;
+
+    }
+
+    saldo += valor;
+
+    entradas += valor;
+
+    criarItem(descricao,valor,'entrada');
+
+    atualizarTela();
+
+    limparCampos();
+
+}
+
+function adicionarSaida(){
+
+    const descricao =
+        document.getElementById('descricao').value;
+
+    const valor =
+        parseFloat(
+            document.getElementById('valor').value
+        );
+
+    if(descricao === '' || isNaN(valor)){
+
+        alert('Preencha os campos.');
+
+        return;
+
+    }
+
+    saldo -= valor;
+
+    saidas += valor;
+
+    criarItem(descricao,valor,'saida');
+
+    atualizarTela();
+
+    limparCampos();
+
+}
+
+function limparCampos(){
+
+    document.getElementById('descricao').value = '';
+
+    document.getElementById('valor').value = '';
+
+}
+
+function addCalc(valor){
+
+    document.getElementById('calc').value += valor;
+
+}
+
+function limparCalc(){
+
+    document.getElementById('calc').value = '';
+
+    document.getElementById('resultadoCalc').innerText =
+        'R$ 0,00';
+
+}
+
+function calcular(){
+
+    const conta =
+        document.getElementById('calc').value;
+
+    try{
+
+        const resultado = eval(conta);
+
+        document.getElementById('resultadoCalc').innerText =
+            formatar(resultado);
+
+    }catch{
+
+        alert('Conta inválida.');
+
+    }
+
+}
+
+function atualizarRelogio(){
+
+    const agora = new Date();
+
+    const hora =
+        agora.toLocaleTimeString('pt-BR');
+
+    document.getElementById('relogio').innerText =
+        hora;
+
+}
+
+setInterval(atualizarRelogio,1000);
+
+atualizarRelogio();
+
+</script>
+
+</body>
+</html>
